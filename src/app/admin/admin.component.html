@@ -1,0 +1,76 @@
+<div class="login-wrapper">
+  <div class="login-container">
+    <!-- Login Card -->
+    <div class="login-card">
+      <!-- Header -->
+      <div class="login-header">
+        <div class="logo">
+          <i class="logo-icon">🎫</i>
+          <h1>KCE Support</h1>
+        </div>
+        <h2>Admin Login</h2>
+        <p class="subtitle">Enter your credentials to access the admin dashboard</p>
+      </div>
+
+      <!-- Form -->
+      <form (ngSubmit)="login()" [class.loading]="loading">
+        <!-- Email -->
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="input-icon">📧</i>
+            <input 
+              type="email" 
+              [(ngModel)]="email" 
+              name="email" 
+              placeholder="admin@kce.com"
+              required
+              [disabled]="loading"
+            >
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="input-icon">🔒</i>
+            <input 
+              type="password" 
+              [(ngModel)]="password" 
+              name="password" 
+              placeholder="admin123"
+              required
+              [disabled]="loading"
+            >
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button 
+          type="submit" 
+          [disabled]="!email || !password || loading"
+        >
+          <span *ngIf="!loading">Sign In Securely</span>
+          <span *ngIf="loading">
+            <i class="spinner">⏳</i> Signing In...
+          </span>
+        </button>
+
+        <!-- Error -->
+        <div *ngIf="error" class="error-message">{{ error }}</div>
+      </form>
+
+      <!-- Footer -->
+      <div class="login-footer">
+        <button 
+          class="back-btn" 
+          type="button" 
+          (click)="goBack()" 
+          [disabled]="loading"
+        >
+          ← Back to Portal
+        </button>
+        <div class="hint">Demo: admin@kce.com / admin123</div>
+      </div>
+    </div>
+  </div>
+</div>

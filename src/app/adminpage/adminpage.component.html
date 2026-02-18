@@ -1,0 +1,92 @@
+<div class="dashboard-container">
+  <!-- ================= HEADER ================= -->
+  <div class="dashboard-header">
+    <div class="header-left">
+      <h1 class="dashboard-title">
+        🎫 KCE Tickets ({{ filtered.length }})
+      </h1>
+      <p class="ticket-count">{{ filtered.length }} tickets</p>
+    </div>
+
+    <div class="header-right">
+      <div class="search-container">
+        <input
+          [(ngModel)]="search"
+          (input)="onSearch()"
+          class="search-input"
+          placeholder="Search by subject or requester..."
+        />
+      </div>
+      <button class="logout-btn" (click)="logout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- ================= LOADING ================= -->
+  <div *ngIf="loading" class="loading-container">
+    <div class="loading-spinner"></div>
+    <p>Loading tickets...</p>
+  </div>
+
+  <!-- ================= EMPTY STATE ================= -->
+  <div *ngIf="!loading && filtered.length === 0" class="empty-state">
+    📭
+    <h3>No tickets found</h3>
+  </div>
+
+  <!-- ================= FIXED TICKETS GRID ================= -->
+  <div class="tickets-wrapper" *ngIf="!loading && filtered.length > 0">
+    <div class="tickets-grid">
+      <div *ngFor="let ticket of filtered; trackBy: trackByTicketId" class="ticket-card-modern">
+        <!-- Header -->
+        <div class="card-header">
+          <div class="ticket-id">#{{ ticket.id }}</div>
+          <span class="priority-badge priority-{{ ticket.priority }}">
+            {{ getPriority(ticket.priority) }}
+          </span>
+        </div>
+
+        <!-- Subject -->
+        <h3 class="ticket-subject">{{ ticket.subject }}</h3>
+
+        <!-- Requester -->
+        <div class="requester-section">
+          <div class="requester-avatar">👤</div>
+          <div class="requester-info">
+            <span class="requester-name">{{ ticket.requester_name }}</span>
+          </div>
+        </div>
+
+        <!-- Edit Priority -->
+        <div class="edit-section">
+          <label>Change Priority:</label>
+          <select
+            class="priority-select"
+            [(ngModel)]="ticket.priority"
+            (ngModelChange)="updatePriority(ticket, $event)">
+            <option [ngValue]="1">Low</option>
+            <option [ngValue]="2">Medium</option>
+            <option [ngValue]="3">High</option>
+            <option [ngValue]="4">Urgent</option>
+          </select>
+        </div>
+
+        <!-- Footer -->
+        <div class="card-footer">
+          <span class="status-badge status-{{ ticket.status }}">
+            {{ getStatus(ticket.status) }}
+          </span>
+          <span class="date-info">
+            {{ ticket.created_at | date:'short' }}
+          </span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button class="delete-btn" (click)="deleteTicket(ticket.id)">
+            🗑 Delete Ticket
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

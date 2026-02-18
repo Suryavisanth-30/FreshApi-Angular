@@ -1,0 +1,43 @@
+<div class="form-container">
+  <h2>KCE SUPPORT DESK</h2>
+  
+  <form #ticketForm="ngForm">
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input 
+        type="email" 
+        id="email"
+        [(ngModel)]="email" 
+        name="email"
+        placeholder="Enter your email"
+        required>
+    </div>
+    
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input 
+        type="text" 
+        id="subject"
+        [(ngModel)]="subject" 
+        name="subject"
+        placeholder="Enter ticket subject"
+        required>
+    </div>
+    
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description"
+        [(ngModel)]="description" 
+        name="description"
+        placeholder="Describe your issue..."
+        required></textarea>
+    </div>
+    
+    <button type="button" 
+            (click)="raise()" 
+            [disabled]="!ticketForm.form.valid">
+      Raise Ticket
+    </button>
+  </form>
+</div>
